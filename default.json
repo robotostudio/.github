@@ -23,8 +23,8 @@
   ],
   "configMigration": true,
   "vulnerabilityAlerts": {
-    "description": "Dependabot owns CVEs. Off here so both bots don't file for the same one.",
-    "enabled": false
+    "description": "Renovate owns CVEs: it opens a fix PR for each GitHub Dependabot alert, at once and outside the schedule. Keep Dependabot alerts on (Renovate reads them) and Dependabot security and version updates off.",
+    "enabled": true
   },
   "lockFileMaintenance": {
     "description": "Weekly lockfile refresh, which is what stops PRs rotting into conflicts. Not auto-merged: Renovate delegates it to the package manager, so minimumReleaseAge cannot apply and it could pull a package published minutes ago.",
