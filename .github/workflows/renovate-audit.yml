@@ -1,0 +1,23 @@
+name: Renovate audit
+
+# The org rule: every active repo extends local>robotostudio/.github in its Renovate config,
+# and no dependabot.yml does version updates. Fails with the list of repos that break it.
+on:
+  schedule:
+    - cron: "0 7 * * 1" # Monday 07:00 UTC, after Renovate's Monday run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: List repos that break the rule
+        env:
+          # Read-only Contents + Metadata on every org repo. GITHUB_TOKEN sees this repo only.
+          GH_TOKEN: ${{ secrets.RENOVATE_AUDIT_TOKEN }}
+        run: ./scripts/renovate-audit.sh
